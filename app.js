@@ -285,6 +285,12 @@ function showToast(msg) {
 function showShareModal(tweetUrl) {
   const modal = document.getElementById('share-modal');
   if (!modal) return;
+  const isFrame = currentFormat === 'A';
+  const label = isFrame ? 'PFP Frame' : 'ID card';
+  const titleEl = document.getElementById('share-modal-title');
+  const itemEl  = document.getElementById('share-modal-item');
+  if (titleEl) titleEl.textContent = `${label} downloaded!`;
+  if (itemEl)  itemEl.textContent  = `downloaded ${label}`;
   const btn = document.getElementById('share-modal-tweet-btn');
   if (btn) btn.onclick = () => { window.open(tweetUrl, '_blank', 'noopener,noreferrer,width=600,height=500'); closeShareModal(); };
   modal.classList.add('visible');
