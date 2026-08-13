@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HH Goa 2026 - Builder ID Card Generator | #FrameInGoa</title>
+  <meta name="description" content="Create your HH Goa 2026 Builder ID Card or PFP Frame. Upload your photo, fill in your details, and share instantly on X with #FrameInGoa." />
+  <meta property="og:title" content="HH Goa 2026 - Builder ID Card Generator" />
+  <meta property="og:description" content="Get your official HH Goa 2026 Builder ID Card. Upload, customize, and share with #FrameInGoa." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Space+Grotesk:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header a-in">
+  <div class="eyebrow">Hacker House - Goa, India - Oct 28-31 2026</div>
+  <h1>HACKER HOUSE <span class="accent">GOA</span></h1>
+  <div class="sub-title">Builder ID Card Generator</div>
+  <p class="header-p">Upload your photo, fill in your builder details, download your card, and share on X with #FrameInGoa.</p>
+  <div class="stamp">No login - No signup - Instant</div>
+</header>
+
+<div class="container">
+
+  <div class="format-toggle a-in d1" role="tablist">
+    <button class="fmt-btn active" id="btn-b" role="tab" aria-selected="true" onclick="setFormat('B')"><span class="icon">ID</span> Builder ID Card</button>
+    <button class="fmt-btn" id="btn-a" role="tab" aria-selected="false" onclick="setFormat('A')"><span class="icon">PFP</span> PFP Frame</button>
+  </div>
+
+  <div class="main-grid a-in d2">
+
+    <div>
+      <div class="panel">
+        <div class="panel-label">Upload Photo</div>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="photo-input" accept="image/*,.heic,.heif" aria-label="Upload your photo" />
+          <div id="crop-preview-wrapper" style="display:none; position:relative; margin:0 auto 8px; width:210px; height:210px; z-index:10;">
+            <canvas id="crop-canvas" width="420" height="420" style="width:210px; height:210px; border-radius:50%; border:3px solid var(--yellow); box-shadow:0 6px 22px rgba(0,0,0,0.5); cursor:grab; touch-action:none; display:block; background:#14361E; margin:0 auto;"></canvas>
+            <div style="position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:10px; font-weight:600; color:var(--cream); background:rgba(0,0,0,0.65); padding:3px 10px; border-radius:12px; white-space:nowrap; pointer-events:none; backdrop-filter:blur(4px); border:1px solid rgba(255,243,220,0.2);">Drag to reposition - Scroll to zoom</div>
+          </div>
+          <span class="u-icon" id="u-icon">Photo</span>
+          <div class="u-text" id="u-text">Drop your photo here</div>
+          <div class="u-sub" id="u-sub">JPG, PNG, HEIC - Any aspect ratio</div>
+        </div>
+
+        <div id="photo-align-controls" style="display:none; margin-top:14px; background:rgba(255,243,220,0.06); border:1px solid rgba(255,243,220,0.15); border-radius:10px; padding:12px 14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--yellow); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+            <span>Adjust Photo Position</span>
+            <button type="button" onclick="resetPhotoAlign()" style="background:none; border:none; color:var(--cream-dark); font-size:10px; cursor:pointer; text-decoration:underline;">Reset</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div class="field">
+              <label for="photo-pos-x" style="font-size:9px;">Horiz (<span id="pos-x-val">50%</span>)</label>
+              <input type="range" id="photo-pos-x" min="0" max="100" value="50" oninput="updatePhotoAlign()" style="cursor:pointer;" />
+            </div>
+            <div class="field">
+              <label for="photo-pos-y" style="font-size:9px;">Vert (<span id="pos-y-val">50%</span>)</label>
+              <input type="range" id="photo-pos-y" min="0" max="100" value="50" oninput="updatePhotoAlign()" style="cursor:pointer;" />
+            </div>
+            <div class="field">
+              <label for="photo-zoom" style="font-size:9px;">Zoom (<span id="zoom-val">100%</span>)</label>
+              <input type="range" id="photo-zoom" min="100" max="300" value="100" oninput="updatePhotoAlign()" style="cursor:pointer;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" id="format-b-fields">
+          <div class="panel-label" style="margin-top:6px;margin-bottom:2px;">Your Details</div>
+
+          <div class="field">
+            <label for="builder-name">Full Name <span style="color:var(--red);">*</span></label>
+            <input type="text" id="builder-name" placeholder="e.g. Mitesh Patel" maxlength="15" required />
+          </div>
+
+          <div class="field">
+            <label for="builder-role">Stack / Role <span style="color:var(--red);">*</span></label>
+            <select id="builder-role" onchange="handleRoleChange(this)" required>
+              <option value="">Pick your stack...</option>
+              <option value="Full-Stack Dev">Full-Stack Dev</option>
+              <option value="Frontend Dev">Frontend Dev</option>
+              <option value="Backend Dev">Backend Dev</option>
+              <option value="AI/ML Dev">AI/ML Dev</option>
+              <option value="Mobile Dev">Mobile Dev</option>
+              <option value="Designer">Designer</option>
+              <option value="DevOps / Infra">DevOps / Infra</option>
+              <option value="Blockchain Dev">Blockchain Dev</option>
+              <option value="Product Manager">Product Manager</option>
+              <option value="Founder">Founder</option>
+              <option value="Hacker">Hacker</option>
+              <option value="Data Engineer">Data Engineer</option>
+              <option value="Security Dev">Security Dev</option>
+              <option value="__other__">Other - type my own</option>
+            </select>
+            <div class="custom-role-wrap" id="custom-role-wrap">
+              <input type="text" id="custom-role-input" placeholder="Type your role..." maxlength="15" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="builder-org">Team / Organization</label>
+            <input type="text" id="builder-org" placeholder="e.g. HH Goa 2026" maxlength="32" value="HH Goa 2026 Builder" />
+          </div>
+
+          <div class="field">
+            <label for="builder-title">Builder Title <span style="color:var(--red);">*</span></label>
+            <input type="text" id="builder-title" placeholder="e.g. Chaos Architect" maxlength="15" required />
+          </div>
+        </div>
+
+        <div class="id-badge" id="id-badge" style="display:none">
+          <span class="badge-key">ID</span>
+          <span class="badge-val" id="id-display">-</span>
+          <span style="font-size:10px;color:var(--cream-dark);opacity:.6;margin-left:auto">session ID</span>
+        </div>
+
+        <button class="btn-gen" id="gen-btn" onclick="generateCard()">
+          <span class="btn-text">Generate My Card</span>
+          <span class="btn-loading"><span class="spinner"></span> Generating...</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-label">Preview &amp; Share</div>
+
+        <div class="preview-placeholder" id="prev-placeholder">
+          <div class="ph-icon">Card</div>
+          <div class="ph-txt">Your card appears here</div>
+          <div class="ph-sub">Fill in the details and hit Generate</div>
+        </div>
+
+        <div class="preview-section" id="preview-section">
+          <div id="canvas-wrap">
+            <canvas id="out-canvas" aria-label="Generated HH Goa ID Card"></canvas>
+          </div>
+          <div class="action-btns">
+            <button class="btn-dl" onclick="downloadCard()">Download PNG</button>
+            <button class="btn-share" onclick="shareToX()">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.63L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Share to X
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="a-in d3">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-label">Upload Photo</div>
+        <div class="step-desc">Any portrait or selfie, no manual cropping needed</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-label">Fill Details</div>
+        <div class="step-desc">Name, stack, and your builder title</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-label">Generate</div>
+        <div class="step-desc">Your HH Goa 2026 branded card is ready in seconds</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-label">Share</div>
+        <div class="step-desc">Download or post to X with #FrameInGoa</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 HH-Goa - <a href="https://hhgoa.com" target="_blank" rel="noopener">hhgoa.com</a> - <a href="https://hacker-house-goa-2026.devfolio.co/" target="_blank" rel="noopener">Apply on Devfolio</a></p>
+  <p style="margin-top:5px">#FrameInGoa - GOA, INDIA - 28-31 OCT 2026</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="tem111_data.js"></script>
+<script src="canvas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
