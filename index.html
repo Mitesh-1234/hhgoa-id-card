@@ -186,6 +186,24 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="share-modal" class="share-modal-overlay" onclick="if(event.target===this)closeShareModal()">
+  <div class="share-modal-box">
+    <button class="share-modal-close" onclick="closeShareModal()" aria-label="Close">&times;</button>
+    <div class="share-modal-icon">✅</div>
+    <h3 class="share-modal-title">Card downloaded!</h3>
+    <p class="share-modal-desc">Twitter doesn't allow auto-attaching images — follow these 3 steps:</p>
+    <ol class="share-modal-steps">
+      <li><strong>Click "Post to X"</strong> below — the tweet text is pre-filled</li>
+      <li>In the Twitter window, click the <strong>image icon 🖼</strong> (bottom left)</li>
+      <li>Select your <strong>downloaded card</strong> from your Downloads folder</li>
+    </ol>
+    <button id="share-modal-tweet-btn" class="share-modal-tweet-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.63L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Post to X
+    </button>
+  </div>
+</div>
+
 
 <script src="tem111_data.js"></script>
 <script src="canvas.js"></script>

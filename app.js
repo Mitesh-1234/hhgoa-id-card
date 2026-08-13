@@ -1,4 +1,4 @@
-﻿let currentFormat = 'B';
+let currentFormat = 'B';
 let uploadedImage = null;
 let lastDataURL   = null;
 let shareDownloadDone = false;
@@ -265,17 +265,32 @@ function shareToX() {
     ``,
     `#FrameInGoa #HackerHouseGoa #BuildInGoa`,
   ].join('\n');
-  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`,
-    '_blank', 'noopener,noreferrer,width=600,height=500');
-  if (!shareDownloadDone) {
-    shareDownloadDone = true;
-    downloadCard();
-    showToast('Card downloaded, attach it to your tweet!');
-  }
+
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`;
+
+  const a = document.createElement('a');
+  a.href = lastDataURL;
+  a.download = `HHGoa2026_${currentFormat === 'B' ? 'IDCard' : 'PFPFrame'}_${SESSION_ID}.png`;
+  a.click();
+
+  showShareModal(tweetUrl);
 }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function showShareModal(tweetUrl) {
+  const modal = document.getElementById('share-modal');
+  if (!modal) return;
+  const btn = document.getElementById('share-modal-tweet-btn');
+  if (btn) btn.onclick = () => { window.open(tweetUrl, '_blank', 'noopener,noreferrer,width=600,height=500'); closeShareModal(); };
+  modal.classList.add('visible');
+}
+
+function closeShareModal() {
+  const modal = document.getElementById('share-modal');
+  if (modal) modal.classList.remove('visible');
 }
